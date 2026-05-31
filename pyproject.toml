@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sevenshifts-mcp"
+version = "0.1.0"
+description = "MCP server for 7shifts API v2, the restaurant scheduling + payroll platform. 8 tools for AI agents to inventory company + locations + departments + users, list and create shifts (env-gated), read time punches. Shift creation gated by SEVENSHIFTS_ALLOW_WRITE=true."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "7shifts", "restaurant", "scheduling", "ai-agents"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Developers", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12"]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+sevenshifts-mcp = "sevenshifts_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://www.7shifts.com/"
+Documentation = "https://developers.7shifts.com/"
+Repository = "https://github.com/NoBanks/sevenshifts-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sevenshifts_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
